@@ -1510,9 +1510,8 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 
 `Array` - 具有以下属性的数组:
 
-1. `DATA`, 32 字节 - 当前区块头pow哈希
-2. `DATA`, 32 字节 - 已经废弃.
-3. `DATA`, 32 字节 - 边界条件 ("target"), 2^256 / difficulty.
+1. `DATA`, 80 字节 - 欲计算的pow哈希
+2. `DATA`, 32 字节 - 难度.
 
 ##### 示例
 
@@ -1523,7 +1522,8 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 {
 	"jsonrpc": "2.0",
 	"id": 73,
-	"result": ["0xe92c313631c37d927c653a623828f275ec2a23b8904587c27457e3fd00817400", "0x0000000000000000000000000000000000000000000000000000000000000000", "0x000207e6bdba2844ab29ef267191db79e643e013cd09b9d7089d84d8dbb6d34e"]
+	"result": ["0x5e87b3f9381b63984e5a0b530996d9de4493eb8e018a8b1b262b3879074f757b5e87b3f9381b63984e5a0b530996d9de4493eb8e018a8b1b262b3879074f757b00000000000000000000000000000000",//powHash
+        "14c5c"// difficulty]
 }
 ```
 
@@ -1535,15 +1535,13 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 
 ##### 参数
 
-1. `DATA`, 8 Bytes - 找到的nonce (64位)
-2. `DATA`, 32 Bytes - 头pow哈希(256位)
-3. `DATA`, 32 Bytes - 混合摘要 (256位)
+1. `DATA`, 8 字节 - 找到的nonce (64位)
+2. `DATA`, 32 字节 - 头pow哈希(256位) （powhash的前32字节）
 
 ```
 params: [
-  "0x0000000000000001",
-  "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-  "0xD1FE5700000000000000000000000000D1FE5700000000000000000000000000"
+  "0x0000000000001ed5",
+  "0x5e87b3f9381b63984e5a0b530996d9de4493eb8e018a8b1b262b3879074f757b"
 ]
 ```
 
