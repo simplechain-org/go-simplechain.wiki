@@ -4,7 +4,7 @@
 
 ​	SIPC对标准Stratum协议进行了简化。协议实现流程为：当网络中有新区块（new block）生成时，如果gominer(客户端)已经成功订阅任务（mining.subscribe）和身份认证（mining.authorize），gominer就会收到sipe（矿池）发布的任务（mining.notify）并进行挖矿（mining），直到计算出满足任务目标的的nonce，便向sipe提交任务（mining.submit）。如下图：
 
-<div align=center><img src="./Stratum协议.png" width=600 alt=""/></div>
+<div align=center><img src="https://github.com/simplechain-org/whitepaper/blob/master/%E6%8C%96%E7%9F%BF%E6%89%8B%E5%86%8C/Windows/Stratum%E5%8D%8F%E8%AE%AE.png" width=600 alt=""/></div>
 
 # 2.Stratum协议
 
