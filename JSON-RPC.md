@@ -1553,7 +1553,7 @@ params: [
 
 ```
 #请求
- curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2.0", "method":"eth_submitWork", "params":["0x0000000000000001", "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef", "0xD1GE5700000000000000000000000000D1GE5700000000000000000000000000"],"id":73}'
+ curl -X POST --data {"jsonrpc":"2.0", "method":"eth_submitWork", "params":["0x0000000000001ed5", "0x5e87b3f9381b63984e5a0b530996d9de4493eb8e018a8b1b262b3879074f757b"],"id":73} 
 #结果
 {
   "id":73,
