@@ -82,11 +82,17 @@
 初始化完成后，会在cmd/consensus/dposdata目录下建立对应节点文件
 
 ### 3. 子链启动流程
+1. 启动节点
    ```shell script
    sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30303  --role=subchain --v5disc
    ```
+  
+2. 连接其他节点
+   ```shell script
+   sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30304  --role=subchain --v5disc --bootnodesv5={enode1} --bootnodesv4={enode1}
+   ```
 
-### 4. 投票与取消投票
+### 4. 投票与提案
 
 #### 4.1 发起投票交易
 ```shell script
@@ -94,8 +100,27 @@
 ```
 #### 4.2 发起取消投票交易
 ```shell script
-> eth.sendTransaction({from:"<投票地址>",to:"<被投票地址>",value:0,data:web3.toHex("dpos:1:event:devote")})
+> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",value:0,data:web3.toHex("dpos:1:event:devote")})
 ``` 
+
+#### 4.3 发起更改矿工奖励的提案
++ 将矿工区块奖励比例改为`666‰`
+```shell script
+> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",value:0,data:web3.toHex("dpos:1:event:proposal:proposal_type:3:mrpt:666")})
+```
+
+#### 4.4 发起更改最小允许投票额度的提案
++ 将最小允许投票额度改为`10` ether
+```shell script
+> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",value:0,data:web3.toHex("dpos:1:event:proposal:proposal_type:6:mvb:10")})
+```
+
+#### 4.5 通过或反对提案
++ `yes`通过提案，`no`反对提案
+```shell script
+> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",value:0,data:web3.toHex("dpos:1:event:declare:hash:<提案hash值>:decision:yes")})
+```
+
     
 ### 5. 查看共识状态
 ```shell script
@@ -103,12 +128,14 @@
 ```
 + `candidates` 矿工候选者名单
 + `confirmedNumber` 确认的区块高度
++ `historyHash` 最近两轮出块的块hash，用来计算新一轮的生产者出块顺序
 + `minerReward` 每个块生产者获得的奖励千分比，若开启`voterReward`，剩下的为投票者的奖励
 + `signers` 列举生产者名单与出块顺序
 + `punished` 列举每个生产者因未按时出块受到的惩罚信息
 + `tally` 列举每个候选人的总得票数
 + `votes` 列举投票信息
 + `voters` 投票人发起投票的区块高度
++ `proposals` 提案列表
 
 ## 部署PBFT共识子链网络
 
