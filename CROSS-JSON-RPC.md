@@ -150,7 +150,7 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 
 1. `ADDRESS`, 20个字节 - 交易的发起地址
 2. `PAGESIZE`, 每页的交易数量
-3. `STARTPAGE`, 从第几页开始(初始页为第0页)
+3. `STARTPAGE`, 从第几页开始
 ```shell script
 params: [
    '0x3db32cdacb1ba339786403b50568f4915892938a',1,0
@@ -311,9 +311,9 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 ##### 参数
 
 1. `LOCALSIZE`, - 本地跨链列表每页条数。
-2. `LOCALPAGE`, - 本地跨链列表从第几页开始(初始页为第0页)。
+2. `LOCALPAGE`, - 本地跨链列表从第几页开始。
 3. `REMOTESIZE`, - 远端跨链列表每页条数。
-4. `REMOTEPAGE`, - 远端跨链列表从第几页开始(初始页为第0页)。
+4. `REMOTEPAGE`, - 远端跨链列表从第几页开始。
 
 ##### 返回
 
@@ -403,7 +403,7 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 ##### 参数
 
 1. `PAGESIZE`, 每页的交易数量
-2. `STARTPAGE`, 从第几页开始(初始页为第0页)
+2. `STARTPAGE`, 从第几页开始
 ```shell script
 params: [1,0]
 ```
@@ -476,7 +476,7 @@ curl localhost:8545 -X POST -H "Content-Type:application/json" -d '{"jsonrpc":"2
 ##### 参数
 
 1. `PAGESIZE`, 每页的交易数量
-2. `STARTPAGE`, 从第几页开始(初始页为第0页)
+2. `STARTPAGE`, 从第几页开始
 ```shell script
 params: [1,0]
 ```
