@@ -89,36 +89,36 @@
   
 2. 连接其他节点
    ```shell script
-   sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30304  --role=subchain --v5disc --bootnodesv5={enode1} --bootnodesv4={enode1}
+   sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30304  --role=subchain --v5disc --bootnodesv5=<enode1> --bootnodesv4=<enode1>
    ```
 
 ### 4. 投票与提案
 
 #### 4.1 发起投票交易
 ```shell script
-> eth.sendTransaction({from:"<投票地址>",to:"<被投票地址>",value:0,data:web3.toHex("dpos:1:event:vote")})
+> eth.sendTransaction({from:"<投票地址>",to:"<被投票地址>",data:web3.toHex("dpos:1:event:vote")})
 ```
 #### 4.2 发起取消投票交易
 ```shell script
-> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",value:0,data:web3.toHex("dpos:1:event:devote")})
+> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",data:web3.toHex("dpos:1:event:devote")})
 ``` 
 
 #### 4.3 发起更改矿工奖励的提案
 + 将矿工区块奖励比例改为`666‰`
 ```shell script
-> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",value:0,data:web3.toHex("dpos:1:event:proposal:proposal_type:3:mrpt:666")})
+> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",data:web3.toHex("dpos:1:event:proposal:proposal_type:3:mrpt:666")})
 ```
 
 #### 4.4 发起更改最小允许投票额度的提案
 + 将最小允许投票额度改为`10` ether
 ```shell script
-> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",value:0,data:web3.toHex("dpos:1:event:proposal:proposal_type:6:mvb:10")})
+> eth.sendTransaction({from:"<提案地址>",to:"<提案地址>",data:web3.toHex("dpos:1:event:proposal:proposal_type:6:mvb:10")})
 ```
 
 #### 4.5 通过或反对提案
 + `yes`通过提案，`no`反对提案
 ```shell script
-> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",value:0,data:web3.toHex("dpos:1:event:declare:hash:<提案hash值>:decision:yes")})
+> eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",data:web3.toHex("dpos:1:event:declare:hash:<提案hash值>:decision:yes")})
 ```
 
     
