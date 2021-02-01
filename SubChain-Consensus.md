@@ -63,14 +63,14 @@
     ```shell script
     sipe --datadir=dposdata account new 
     ``` 
-   
+
 2. 将创建或导入的生产者地址写入genesis.json中，同时写入初始投票数额（参考1.创世区块）
 
 3. 初始化子链节点
     ```shell script
     sipe --datadir=dposdata --role=subchain init genesis.json
     ```
-   
+
 #### 方式二. 使用consensus工具一键初始化集群
 在cmd/consensus目录下运行init_dpos.sh
 ```shell script
@@ -84,12 +84,12 @@
 ### 3. 子链启动流程
 1. 启动节点
    ```shell script
-   sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30303  --role=subchain --v5disc
+   sipe --datadir=dposdata --mine --etherbase="<生产者地址>" --unlock="<生产者地址>" --password="<密码文件>" --port=30303  --role=subchain --v5disc
    ```
-  
+
 2. 连接其他节点
    ```shell script
-   sipe --datadir=dposdata --mine --etherbase=<生产者地址> --unlock=<生产者地址> --password=<密码文件> --port=30304  --role=subchain --v5disc --bootnodesv5=<enode1> --bootnodesv4=<enode1>
+   sipe --datadir=dposdata --mine --etherbase="<生产者地址>" --unlock="<生产者地址>" --password="<密码文件>" --port=30304  --role=subchain --v5disc --bootnodesv5="<enode1>" --bootnodesv4="<enode1>"
    ```
 
 ### 4. 投票与提案
@@ -121,7 +121,7 @@
 > eth.sendTransaction({from:"<投票地址>",to:"<投票地址>",data:web3.toHex("dpos:1:event:declare:hash:<提案hash值>:decision:yes")})
 ```
 
-    
+
 ### 5. 查看共识状态
 ```shell script
 > dpos.getSnapshot()
@@ -176,7 +176,7 @@
     ```shell script
     sipe --datadir=pbftdata account new 
     ``` 
-   
+
 2. 使用consensus工具生成extraData，写入到genesis.json中（参考1.创世区块）
     ```shell script
     cd cmd/consensus
@@ -186,7 +186,7 @@
     ```shell script
     sipe --datadir=pbftdata --role=subchain init genesis.json
     ```
-   
+
 4. 将节点的nodekey写入到pbftdata/static-nodes.json中（nodekey公钥为生产者公钥）
 
 
@@ -261,12 +261,12 @@ sipe --datadir=pbftdata --istanbul.requesttimeout=10000 --istanbul.blockperiod=5
     ```shell script
     sipe --datadir=raftdata account new 
     ``` 
-   
+
 2. 初始化子链节点
     ```shell script
     sipe --datadir=raftdata --role=subchain init genesis.json
     ```
-   
+
 4. 将节点的nodekey写入到raftdata/static-nodes.json中（nodekey公钥为生产者公钥）
 
 
@@ -280,7 +280,7 @@ sipe --datadir=pbftdata --istanbul.requesttimeout=10000 --istanbul.blockperiod=5
 + `ip` 指定节点的ip列表（默认ip为127.0.0.1）
 + `port` 指定节点的端口列表（默认端口为21001~2100x，x为numNodes）
 + `raftport` 指定节点的raft通信端口列表（默认端口为50401~5040x，x为numNodes）
-初始化完成后，会在cmd/consensus/raftdata目录下建立对应节点文件
+  初始化完成后，会在cmd/consensus/raftdata目录下建立对应节点文件
 
 ### 3. 子链启动流程
 ```shell script
